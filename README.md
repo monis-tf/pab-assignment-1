@@ -4,7 +4,7 @@
 
 Program written in python which purpose is compare a set of DNA sequences and find the longest stretch of sequence they share. 
 
-In other words, it will find the longest _k-mer_ ((What is a _k-mer_?)[https://bioinfologics.github.io/post/2018/09/17/_k-mer_-counting-part-i-introduction/]) present in every sequence, or, optionally, in at least a given percentage of the sequences (a _quorum_).
+In other words, it will find the longest _k-mer_ ([What is a _k-mer_?](https://bioinfologics.github.io/post/2018/09/17/_k-mer_-counting-part-i-introduction/)) present in every sequence, or, optionally, in at least a given percentage of the sequences (a _quorum_).
 
 ## Usage:
 ### Input:
