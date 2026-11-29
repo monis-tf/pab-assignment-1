@@ -1,12 +1,12 @@
 - Read the DNA sequences from the FASTA file.
 - The sequence name is the text after > up to the first whitespace character (e.g. the header >seq_01 Podarcis bocagei names the sequence seq_01).
 - Sequences must be compared regardless of case (gattaca and GATTACA are the same k-mer).
-- Validate the input. In each of the following cases, write an error message to STDERR and terminate the program with a non-zero exit status (use exit status 3, so that validation errors can be told apart from Python's own crashes):
+- Validate the input. In each of the following cases, write an error message to STDERR and terminate the program with a non-zero exit status:
 - The file contains fewer than two sequences.
-- The quorum is not a number between 1 and 100.
+- The quorum is not an integer between 1 and 100.
 - The quorum can be satisfied by a single sequence, i.e. the quorum percentage of the number of sequences is 1 or less (e.g. a quorum of 30 with 3 sequences).
 - Find the longest k-mer present in at least the quorum percentage of the sequences.
 - A k-mer is either present in a sequence or not: occurring several times in the same sequence still counts as one sequence.
 - In case of ties (more than one k-mer with the maximum length), you must find all of the tied k-mers.
-- If no k-mer satisfies the quorum, write an error message to STDERR and terminate the program with a non-zero exit status (exit status 3, as above).
+- If no k-mer satisfies the quorum, write an error message to STDERR and terminate the program with a non-zero exit status.
 - Locate every occurrence of each of these k-mers in every sequence, including overlapping occurrences.
