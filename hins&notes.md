@@ -1,8 +1,8 @@
 # Hints
 - To read the FASTA file format, remember that you can distinguish between identifiers and sequences.
-- If you are unfamiliar with command-line arguments, sys.argv will be helpful. Learn more about it here.
-- The function sys.exit() will immediately terminate a program. Learn more about it here.
-- Everything in sys.argv is a string.
+- If you are unfamiliar with command-line arguments, sys.argv will be helpful. Learn more about it [here](https://thelinuxcode.com/python-sys-argv/).
+- The function sys.exit() will immediately terminate a program. Learn more about it [here](https://www.geeksforgeeks.org/python-exit-commands-quit-exit-sys-exit-and-os-_exit/).
+- Everything in sys.argv is a string. Some string methods can tell you what kind of characters a string contains.
 - Think carefully about which values of k you actually need to test, and in which order you should test them. Does your reasoning still hold when the quorum is below 100?
 - Remember the set operations from class 03, and the dictionaries you have used to count things.
 - Beware: str.find() only reports the first occurrence of a substring, and str.count() does not count overlapping occurrences (try "AAAA".count("AA")).
