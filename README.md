@@ -9,7 +9,7 @@ In other words, it will find the longest _k-mer_ ([What is a _k-mer_?](https://b
 ## Usage:
 ### Input:
 A FASTA file (including multi-line files) containing two or more DNA sequences with only valid nucleotide bases ["A", "C", "G", "T"], in upper case, lower case, or a mix of both, provided as the first command-line argument.
-Optionally, a quorum: a number between 1 and 100 (inclusive), provided as the second command-line argument (decimal values are also valid, and will be rounded down to the nearest integer). It represents the minimum percentage of sequences in which a _k-mer_ must be present. If it is not provided, the quorum is 100 (i.e. the _k-mer_ must be present in all sequences).
+Optionally, a quorum: an integer between 1 and 100 (inclusive), provided as the second command-line argument. It represents the minimum percentage of sequences in which a _k-mer_ must be present. If it is not provided, the quorum is 100 (i.e. the _k-mer_ must be present in all sequences).
 
 ### Output:
 #### A table, tab separated, written to STDOUT:

@@ -1,7 +1,7 @@
 - The program must be written in Python 3.
 - The program should be linear in style -> do not write any functions or classes for this assignment.
 - You are allowed to use Python’s standard library but cannot use third-party packages (such as Biopython).
-- The program must read the FASTA file (and the quorum, if provided) from the command line using sys.argv. For automated grading, the variable holding the quorum must be named quorum_floor.
+- The program must read the FASTA file (and the quorum, if provided) from the command line using sys.argv.
 - The program must be able to read any valid FASTA file (including multi-line FASTA files).
 - The program must write results to STDOUT, formatted as shown above, and error messages to STDERR.
 - If your output does not respect this format, you will automatically fail the assignment.
