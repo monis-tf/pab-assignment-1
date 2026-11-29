@@ -34,7 +34,12 @@ elif args_count > 1:
         print(help_text)
         sys.exit()
         
-    elif sys.argv[1].find(".fasta") != -1:
+    elif sys.argv[1].find(
+        ".fa") != -1 or sys.argv[1].find(
+            ".fna") != -1 or sys.argv[1].find(
+                ".ffn") != -1 or sys.argv[1].find(
+                    ".frn") != -1 or sys.argv[1].find(
+                        ".mpfa") != -1: # gross validation of filename, using extensions from https://en.wikipedia.org/wiki/FASTA_format
         target_file = sys.argv[1]
 
         if args_count > 2:
@@ -55,7 +60,10 @@ elif args_count > 1:
             sys.exit(1)
         
     else:
-        print(f"Unknown argument '{sys.argv[1]}', or is not a FASTA file, check your command.\nUse --help for help.", file=sys.stderr)
+        print(f"Unknown argument '{sys.argv[1]}', check your command.\nUse --help for help.", file=sys.stderr)
         sys.exit(1)
         
 if verbose: print(f"File is: {target_file};\nQuorum is: {quorum};\nWill search reverse complement? {search_revcom}.")
+
+# with open(target_file, , encoding="utf-8", mode="r") as fasta:
+    
