@@ -17,14 +17,17 @@ In that case, reverse complementary sequences will also be searched.
 Read more about this program here:
 https://github.com/monis-tf/pab-assingment-1"""
 
-verbose = 0
+verbose = 1
+quorum = 100
+target_file = ""
+search_revcom = False
 
 args_count = len(sys.argv)
 
 if args_count == 1:
     print("Please, supply at least one argument (use --help for help).",
           file=sys.stderr)
-    sys.exit(3)
+    sys.exit(1)
 
 elif args_count > 1:
     if "--help" in sys.argv:
@@ -37,27 +40,22 @@ elif args_count > 1:
         if args_count > 2:
                 
             if sys.argv[2].isnumeric():
-                quorum_floor = int(sys.argv[2])
-            elif sys.argv[2].replace('.', '', 1).isnumeric():
-                quorum_floor = int(round(float(sys.argv[2]), 0))
-            else:
-                quorum_floor = 100
-                
+                quorum = int(sys.argv[2])
+            elif sys.argv[2].replace('.', '', 1).replace(',', '', 1).isnumeric():
+                print("Non-integer float values are not allowed! See --help for more.", file=sys.stderr)
+                sys.exit(1)
+            elif sys.argv[2] != "both":
+                    print(f"Unrecognized argument {sys.argv[2]}. Skipping.\n", file=sys.stderr)
+
             if "both" in sys.argv:
                 search_revcom = True
-            else:
-                search_revcom = False
-                
-        else:
-            quorum_floor = 100
-            search_revcom = False
             
-        if quorum_floor < 0 or quorum_floor > 100:
-            print(f"Invalid quorum '{quorum_floor}', quorum must be a number between 0 and 100 (inclusive).", file=sys.stderr)
-            sys.exit(3)
+        if quorum < 0 or quorum > 100:
+            print(f"Invalid quorum '{quorum}', quorum must be an integer between 0 and 100 (inclusive).", file=sys.stderr)
+            sys.exit(1)
         
     else:
-        print(f"Unknown argument '{sys.argv[1]}', check your command.\nUse --help for help.", file=sys.stderr)
-        sys.exit(3)
+        print(f"Unknown argument '{sys.argv[1]}', or is not a FASTA file, check your command.\nUse --help for help.", file=sys.stderr)
+        sys.exit(1)
         
-if verbose: print(f"File is: {target_file};\nQuorum is: {quorum_floor};\nWill search reverse complement? {search_revcom}.")
+if verbose: print(f"File is: {target_file};\nQuorum is: {quorum};\nWill search reverse complement? {search_revcom}.")
