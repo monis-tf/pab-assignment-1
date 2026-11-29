@@ -36,12 +36,12 @@ TTGACCGAAGATTACATTTGACC
 
 ### Commands and output:
 ```
-$ python3 FirstName_LastName_StudentNumber-FirstName_LastName_StudentNumber-lcmer.py example.fasta
+$ python3 Guilherme_Teixeira_2024145911-Timofei_Filippov_2024136280-lcmer.py example.fasta
 k-mer   Length  Sequences   seq_01  seq_02  seq_03
 GATTACA 7   3/3 4,27    3   10
 TTGACCG 7   3/3 21  12  1
 
-$ python3 FirstName_LastName_StudentNumber-FirstName_LastName_StudentNumber-lcmer.py example.fasta 60
+$ python3 Guilherme_Teixeira_2024145911-Timofei_Filippov_2024136280-lcmer.py example.fasta 60
 k-mer   Length  Sequences   seq_01  seq_02  seq_03
 CCGATTACA   9   2/3 25  1   -
 ```
