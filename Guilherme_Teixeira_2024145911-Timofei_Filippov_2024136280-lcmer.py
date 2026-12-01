@@ -13,6 +13,7 @@ By default, a quorum of 100 is assumed (k-mers present in all sequences).
 
 A special flag "both" can be used as a third command line argument.
 In that case, reverse complementary sequences will also be searched.
+Reverse complementary sequences will be marked with '_RC' suffix.
 
 Read more about this program here:
 https://github.com/monis-tf/pab-assingment-1"""
@@ -52,24 +53,35 @@ elif args_count > 1:
                 ).replace(
                     ',', '', 1
                     ).isnumeric():
-                print("Non-integer float values are not allowed! See --help for more.", file=sys.stderr)
+                print("Non-integer float values are not allowed!",
+                      "See --help for more.",
+                      file=sys.stderr)
                 sys.exit(1)
                 
             elif sys.argv[2] != "both":
-                    print(f"Unrecognized argument '{sys.argv[2]}'. Skipping.\n", file=sys.stderr)
+                    print(f"Unrecognized argument '{sys.argv[2]}'.",
+                          "Skipping.\n",
+                          file=sys.stderr)
 
             if "both" in sys.argv:
                 search_revcom = True
             
         if quorum < 1 or quorum > 100:
-            print(f"Invalid quorum '{quorum}', quorum must be an integer between 1 and 100 (inclusive.", file=sys.stderr)
+            print(f"Invalid quorum '{quorum}',",
+                  "quorum must be an integer between 1 and 100 (inclusive).",
+                  file=sys.stderr)
             sys.exit(1)
         
     else:
-        print(f"Unknown argument '{sys.argv[1]}', check your command.\nUse --help for help.", file=sys.stderr)
+        print(f"Unrecognized argument '{sys.argv[1]}', check your command.\n",
+              "Are you sure it's a FASTA file?",
+              "Use --help for help.",
+              file=sys.stderr)
         sys.exit(1)
         
-if verbose: print(f"File is: {target_file};\nQuorum is: {quorum};\nWill search reverse complement? {search_revcom}.")
+if verbose: print(f" File is: {target_file};\n",
+                  f"Quorum is: {quorum};\n",
+                  f"Will search reverse complement? {search_revcom}.")
 
 
 with open(target_file, encoding="utf-8", mode="r") as fasta:
@@ -82,6 +94,27 @@ with open(target_file, encoding="utf-8", mode="r") as fasta:
             
         else:
             sequences[seq_name] += line.removesuffix("\n").upper()
+
+if verbose: print(sequences)
+    
+if len(sequences) < 2:
+    print("The file contains less than 2 sequences!",
+          "Impossible to count common k-mers. Aborting.",
+          file=sys.stderr)
+    sys.exit(1)
+
+if search_revcom:
+    tr_complementary = str.maketrans(
+        {"A":"T",
+         "T":"A",
+         "G":"C",
+         "C":"G"})
+    store_sequences = sequences.copy()
+    sequences = dict()
+    for name, seq in store_sequences.items():
+        sequences[name] = seq
+        sequences[name + "_RC"] = seq.translate(
+            tr_complementary)[::-1]
     if verbose: print(sequences)
     
     
