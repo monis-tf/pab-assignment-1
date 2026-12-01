@@ -50,13 +50,13 @@ elif args_count > 1:
                 print("Non-integer float values are not allowed! See --help for more.", file=sys.stderr)
                 sys.exit(1)
             elif sys.argv[2] != "both":
-                    print(f"Unrecognized argument {sys.argv[2]}. Skipping.\n", file=sys.stderr)
+                    print(f"Unrecognized argument '{sys.argv[2]}'. Skipping.\n", file=sys.stderr)
 
             if "both" in sys.argv:
                 search_revcom = True
             
-        if quorum < 0 or quorum > 100:
-            print(f"Invalid quorum '{quorum}', quorum must be an integer between 0 and 100 (inclusive).", file=sys.stderr)
+        if quorum < 1 or quorum > 100:
+            print(f"Invalid quorum '{quorum}', quorum must be an integer between 1 and 100 (inclusive.", file=sys.stderr)
             sys.exit(1)
         
     else:
