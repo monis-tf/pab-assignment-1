@@ -122,7 +122,34 @@ if search_revcom:
          "C":"G"})
     sequences_RC = dict()
     for name, seq in sequences.items():
-        sequences_RC[name + "_RC"] = seq.translate(
+        sequences_RC[name] = seq.translate(
             tr_complementary)[::-1]
-    if verbose: print(sequences_RC)
+    if verbose: print("Reverse complements:", sequences_RC)
     
+# # # k-mers
+
+sequences_kmers = dict()
+
+for name, seq in sequences.items():
+    kmers = []
+    
+    for k in range(len(seq)):
+        kmers.append(seq[k])
+        if search_revcom: kmers.append(sequences_RC[name][k])
+        
+        for i in range(k):
+            uptokmer = seq[k - i - 1:k + 1]
+            kmers.append(uptokmer)
+            
+            if search_revcom:
+                uptokmer_RC = sequences_RC[name][k - i - 1:k + 1]
+                kmers.append(uptokmer_RC)
+                
+    sequences_kmers[name] = kmers
+
+if verbose: print("k-mers:", sequences_kmers)
+
+# for name, kmers in sequences_kmers.items():
+#     
+#     for kmer in kmers:
+        
