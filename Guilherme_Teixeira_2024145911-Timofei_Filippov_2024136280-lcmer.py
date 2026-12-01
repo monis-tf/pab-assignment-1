@@ -46,17 +46,23 @@ elif args_count > 1:
                 
             if sys.argv[2].isnumeric():
                 quorum = int(sys.argv[2])
-            elif sys.argv[2].replace('.', '', 1).replace(',', '', 1).isnumeric():
+                
+            elif sys.argv[2].replace(
+                '.', '', 1
+                ).replace(
+                    ',', '', 1
+                    ).isnumeric():
                 print("Non-integer float values are not allowed! See --help for more.", file=sys.stderr)
                 sys.exit(1)
+                
             elif sys.argv[2] != "both":
-                    print(f"Unrecognized argument {sys.argv[2]}. Skipping.\n", file=sys.stderr)
+                    print(f"Unrecognized argument '{sys.argv[2]}'. Skipping.\n", file=sys.stderr)
 
             if "both" in sys.argv:
                 search_revcom = True
             
-        if quorum < 0 or quorum > 100:
-            print(f"Invalid quorum '{quorum}', quorum must be an integer between 0 and 100 (inclusive).", file=sys.stderr)
+        if quorum < 1 or quorum > 100:
+            print(f"Invalid quorum '{quorum}', quorum must be an integer between 1 and 100 (inclusive.", file=sys.stderr)
             sys.exit(1)
         
     else:
@@ -65,5 +71,17 @@ elif args_count > 1:
         
 if verbose: print(f"File is: {target_file};\nQuorum is: {quorum};\nWill search reverse complement? {search_revcom}.")
 
-# with open(target_file, , encoding="utf-8", mode="r") as fasta:
+
+with open(target_file, encoding="utf-8", mode="r") as fasta:
+    sequences = dict()
+    
+    for line in fasta:
+        if line[0] == '>':
+            seq_name = line[1:].removesuffix("\n").split(" ")[0]
+            sequences[seq_name] = ""
+            
+        else:
+            sequences[seq_name] += line.removesuffix("\n").upper()
+    if verbose: print(sequences)
+    
     
