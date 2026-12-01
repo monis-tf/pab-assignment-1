@@ -109,12 +109,9 @@ if search_revcom:
          "T":"A",
          "G":"C",
          "C":"G"})
-    store_sequences = sequences.copy()
-    sequences = dict()
-    for name, seq in store_sequences.items():
-        sequences[name] = seq
-        sequences[name + "_RC"] = seq.translate(
+    sequences_RC = dict()
+    for name, seq in sequences.items():
+        sequences_RC[name + "_RC"] = seq.translate(
             tr_complementary)[::-1]
-    if verbose: print(sequences)
-    
+    if verbose: print(sequences_RC)
     
