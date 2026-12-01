@@ -103,6 +103,17 @@ if len(sequences) < 2:
           file=sys.stderr)
     sys.exit(1)
 
+
+min_quorum = 100 // len(sequences) + (100 % len(sequences) > 0)
+
+# if quorum / 100 * len(sequences) <= 1: #maybe should be < 2?
+if quorum < min_quorum:
+    print("Quorum is too low and can be satisfied with a single sequence!",
+          f"Increase to {min_quorum} or higher, or omit quorum value.",
+          "See --help for more.",
+          file=sys.stderr)
+    sys.exit(1)
+    
 if search_revcom:
     tr_complementary = str.maketrans(
         {"A":"T",
