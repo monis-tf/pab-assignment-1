@@ -126,3 +126,24 @@ if search_revcom:
             tr_complementary)[::-1]
     if verbose: print(sequences_RC)
     
+# # # k-mers
+# ATGGATTACAGGCCTTAGCATTGACCGATTACAT
+
+sequences_kmers = dict()
+
+for name, seq in sequences.items():
+    kmers = []
+    for k in range(len(seq)):
+        kmers.append(seq[k])
+        for i in range(k):
+            uptokmer = seq[k - i - 1:k + 1]
+            kmers.append(uptokmer)
+            
+    sequences_kmers[name] = kmers
+
+if verbose: print(sequences_kmers)
+
+# for name, kmers in sequences_kmers.items():
+#     
+#     for kmer in kmers:
+        
