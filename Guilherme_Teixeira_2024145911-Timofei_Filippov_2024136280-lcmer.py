@@ -17,11 +17,13 @@ In that case, reverse complementary k-mers will also be counted.
 Read more about this program here:
 https://github.com/monis-tf/pab-assingment-1"""
 
+# # # default variables & verbose setting for troubleshooting
 verbose = 1
 quorum = 100
 target_file = ""
 search_revcom = False
 
+# # # arguments parsing and validation
 args_count = len(sys.argv)
 
 if args_count == 1:
@@ -82,7 +84,7 @@ if verbose: print(f" File is: {target_file};\n",
                   f"Quorum is: {quorum};\n",
                   f"Will search reverse complement? {search_revcom}.")
 
-
+# # # file parsing
 with open(target_file, encoding="utf-8", mode="r") as fasta:
     sequences = dict()
     
@@ -94,25 +96,34 @@ with open(target_file, encoding="utf-8", mode="r") as fasta:
         else:
             sequences[seq_name] += line.removesuffix("\n").upper()
 
-if verbose: print(sequences)
-    
+if verbose: print("sequences:", sequences)
+
+# # # file content validation
 if len(sequences) < 2:
     print("The file contains less than 2 sequences!",
           "Impossible to count common k-mers. Aborting.",
           file=sys.stderr)
     sys.exit(1)
 
+if len(sequences) == 2 and quorum != 100:
+    print("The file only contains 2 sequences,",
+          "so any quorum different from 100 won't allow for counting common k-mers.",
+          "Set quorum to 100 or omit its value.",
+          file=sys.stderr)
+    sys.exit(1)
 
-min_quorum = 100 // len(sequences) + (100 % len(sequences) > 0)
+min_quorum = (2 * 100) // len(sequences) + ((2 * 100) % len(sequences) > 0)
 
-# if quorum / 100 * len(sequences) <= 1: #maybe should be < 2?
+# if (quorum / 100) * len(sequences) < 2: # alternative without min_quorum
 if quorum < min_quorum:
     print("Quorum is too low and can be satisfied with a single sequence!",
           f"Increase to {min_quorum} or higher, or omit quorum value.",
           "See --help for more.",
           file=sys.stderr)
     sys.exit(1)
-    
+
+
+# # # reverse complement sequence building
 if search_revcom:
     tr_complementary = str.maketrans(
         {"A":"T",
@@ -125,8 +136,7 @@ if search_revcom:
             tr_complementary)[::-1]
     if verbose: print("Reverse complements:", sequences_RC)
     
-# # # k-mers
-
+# # # k-mers parsing
 sequences_kmers = dict()
 
 for name, seq in sequences.items():
@@ -148,7 +158,4 @@ for name, seq in sequences.items():
 
 if verbose: print("k-mers:", sequences_kmers)
 
-# for name, kmers in sequences_kmers.items():
-#     
-#     for kmer in kmers:
-        
+# # # common k-mers counting
