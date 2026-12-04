@@ -109,10 +109,12 @@ if search_revcom:
             tr_complementary)[::-1]
     if verbose: print("reverse complements:", sequences_RC)
     
-sequences_kmers = dict()
+kmers_in_seqs = dict()
+# sequences_uniques = dict()
 
 for name, seq in sequences.items():
     kmers = set()
+#     uniques = set()
     
     for k in range(1, len(seq) + 1):        
         for i in range(k):
@@ -121,13 +123,44 @@ for name, seq in sequences.items():
             ## length of the sequence and i one smaller.
             kmer = seq[i:k]
             position = str(i + 1)
-            kmers.add((position, kmer))
+#             kmers.add((position, kmer))
+            
+            if kmer not in kmers_in_seqs:
+                kmers_in_seqs[kmer] = dict()
+            if name not in kmers_in_seqs[kmer]:
+                kmers_in_seqs[kmer][name] = set()
+            
+            kmers_in_seqs[kmer][name].add(position)
             
             if search_revcom:
                 kmer = sequences_RC[name][i:k]
                 position = f"{i + i}-RC"
-                kmers.add((position, kmer))
                 
-    sequences_kmers[name] = kmers
+                if kmer not in kmers_in_seqs:
+                    kmers_in_seqs[kmer] = dict()
+                if name not in kmers_in_seqs[kmer]:
+                    kmers_in_seqs[kmer][name] = set()
+                
+                kmers_in_seqs[kmer][name].add(position)
 
-if verbose: print("k-mers:", sequences_kmers)
+#     sequences_kmers[name] = kmers
+#     sequences_uniques[name] = uniques
+
+# if verbose: print("k-mers:", kmers_in_seqs)
+
+common_kmers = set()
+
+for kmer in kmers_in_seqs:
+    seq_cnt = len(kmers_in_seqs[kmer])
+    min_seq_cnt = math.floor((quorum / 100) * len(sequences))
+    if seq_cnt >= min_seq_cnt:
+        common_kmers.add(kmer)
+        
+longest_kmers = []
+for kmer in common_kmers:
+    if len(kmer) == len(max(common_kmers)):
+        longest_kmers.append((kmer, kmers_in_seqs[kmer]))
+        
+longest_kmers.sort()
+if verbose: print("\ncommon k-mers:", common_kmers,
+                  "\n\nlongest k-mers:", longest_kmers)
