@@ -22,6 +22,7 @@ quorum = 100
 target_file = ""
 search_revcom = False
 
+# # # arguments parsing and validation
 args_count = len(sys.argv)
 
 if args_count > 1:
