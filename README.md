@@ -64,7 +64,7 @@ CCGATTACA	9	2/3	25	1	-
 [Francisco Pina-Martins](https://github.com/StuntsPT)(supervising professor)
 
 ## License
-Longest common _k-mer_ parser for FASTA files
+Longest common _k-mer_ parser for FASTA files - Reads a FASTA file and outputs a table with the longest _k-mer(s)_ present in at least <quorum> percentage of sequences.
 
 Copyright (C) 2026  Guilherme Teixeira and Timofei Filippov
 
