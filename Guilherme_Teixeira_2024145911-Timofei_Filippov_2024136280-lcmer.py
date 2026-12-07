@@ -29,7 +29,7 @@ their positions will be marked with -RC.
 Read more about this program here:
 https://github.com/monis-tf/pab-assingment-1"""
 
-verbose = 0 # for troubleshooting only
+verbose = 1 # for troubleshooting only
 quorum = 100
 search_revcom = False
 
@@ -70,7 +70,7 @@ else:
 
 if verbose: print(f" File is: {target_file};\n",
                   f"Quorum is: {quorum};\n",
-                  f"Will search reverse complement? {search_revcom}.")
+                  f"Will search reverse complement? {search_revcom}.\n")
 
 with open(target_file, encoding="utf-8", mode="r") as fasta:
     sequences = dict()
@@ -108,19 +108,6 @@ if quorum < min_quorum:
           f"Increase to {min_quorum} or higher, or omit quorum value.",
           file=sys.stderr)
     sys.exit(1)
-
-
-if search_revcom:
-    tr_complementary = str.maketrans(
-        {"A":"T",
-         "T":"A",
-         "G":"C",
-         "C":"G"})
-    sequences_RC = dict()
-    for name, seq in sequences.items():
-        sequences_RC[name] = seq.translate(
-            tr_complementary)[::-1]
-    if verbose: print("reverse complements:", sequences_RC)
     
 kmers_in_seqs = dict()
 
@@ -136,18 +123,24 @@ for name, seq in sequences.items():
                 kmers_in_seqs[kmer][name] = position
             else:
                 kmers_in_seqs[kmer][name] += f",{position}"
-            
-            if search_revcom:
-                kmer = sequences_RC[name][i:k]
-                position = f"{i + 1}-RC"
-                
-                if kmer not in kmers_in_seqs:
-                    kmers_in_seqs[kmer] = dict()
-                if name not in kmers_in_seqs[kmer]:
-                    kmers_in_seqs[kmer][name] = position
-                else:
-                    kmers_in_seqs[kmer][name] += f",{position}"
 
+if search_revcom:
+    tr_complementary = str.maketrans(
+    {"A":"T",
+    "T":"A",
+    "G":"C",
+    "C":"G"})
+
+    for kmer, seqs in kmers_in_seqs.items():
+        kmer_rc = kmer.translate(tr_complementary)[::-1]
+        if kmer_rc in kmers_in_seqs:
+            for name in seqs:
+                if '-RC' not in seqs[name]:
+                    if name in kmers_in_seqs[kmer_rc]:
+                        kmers_in_seqs[kmer_rc][name] += f",{seqs[name]}-RC"
+                    else:
+                        kmers_in_seqs[kmer_rc][name] = f"{seqs[name]}-RC"
+                
 if verbose > 1: print("k-mers:", kmers_in_seqs)
 
 common_kmers = set()
@@ -169,18 +162,20 @@ else: # empty set is falsy
           file=sys.stderr)
     sys.exit(1)
 
-
 longest_kmers.sort()
 
 if verbose: print("\ncommon k-mers:", common_kmers,
-                  "\n\nlongest k-mers:", longest_kmers)
+                  "\n\nlongest k-mers:", longest_kmers,
+                  '\n')
+
+output = []
 
 headers = ['k-mer', 'Length', 'Sequences']
 
 for name in sequences:
     headers.append(name)
 
-print('\t'.join(headers))
+output.append('\t'.join(headers))
 
 for kmer, seq_pos in longest_kmers:
     line_contents = [kmer,
@@ -192,4 +187,6 @@ for kmer, seq_pos in longest_kmers:
         else:
             line_contents.append('-')
             
-    print("\t".join(line_contents))
+    output.append("\t".join(line_contents))
+    
+print("\n".join(output))
