@@ -64,7 +64,7 @@ CCGATTACA	9	2/3	25	1	-
 [Francisco Pina-Martins](https://github.com/StuntsPT)(supervising professor)
 
 ## License
-Longest _k-mer_
+Longest common _k-mer_ parser for FASTA files
 
 Copyright (C) 2026  Guilherme Teixeira and Timofei Filippov
 
@@ -79,4 +79,4 @@ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
-along with this program.  If not, see <http://www.gnu.org/licenses/>.
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
