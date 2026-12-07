@@ -58,7 +58,7 @@ k-mer	Length	Sequences	seq_01	seq_02	seq_03
 CCGATTACA	9	2/3	25	1	-
 ```
 
-## Contributors
+## Contributors/Collaborators
 [Guilherme Teixeira](https://github.com/GuilhermePintoTeixeira), [Timofei Filippov](https://github.com/monis-tf)
 
 [Francisco Pina-Martins](https://github.com/StuntsPT)(supervising professor)
