@@ -63,6 +63,7 @@ CCGATTACA	9	2/3	25	1	-
 
 # License
 Longest _k-mer_
+
 Copyright (C) 2026  Guilherme Teixeira and Timofei Filippov
 
 This program is free software: you can redistribute it and/or modify
