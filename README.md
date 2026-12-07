@@ -57,3 +57,24 @@ $ python3 Guilherme_Teixeira_2024145911-Timofei_Filippov_2024136280-lcmer.py exa
 k-mer	Length	Sequences	seq_01	seq_02	seq_03
 CCGATTACA	9	2/3	25	1	-
 ```
+
+# Contributors
+[Guilherme Teixeira](https://github.com/GuilhermePintoTeixeira)
+[monis-tf](https://github.com/monis-tf)
+
+# License
+Longest _k-mer_
+Copyright (C) 2026  Guilherme Teixeira and Timofei Filippov
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <http://www.gnu.org/licenses/>.
