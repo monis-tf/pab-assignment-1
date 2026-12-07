@@ -17,12 +17,11 @@ their positions will be marked with -RC.
 Read more about this program here:
 https://github.com/monis-tf/pab-assingment-1"""
 
-verbose = 1 # for troubleshooting only
+verbose = 0 # for troubleshooting only
 quorum = 100
 target_file = ""
 search_revcom = False
 
-# # # arguments parsing and validation
 args_count = len(sys.argv)
 
 if args_count > 1:
@@ -75,20 +74,22 @@ with open(target_file, encoding="utf-8", mode="r") as fasta:
 
 if verbose: print("sequences:", sequences)
 
-if len(sequences) < 2:
+seq_count = len(sequences)
+
+if seq_count < 2:
     print("The file contains less than 2 sequences!",
           "Impossible to count common k-mers. Aborting.",
           file=sys.stderr)
     sys.exit(1)
 
-if len(sequences) == 2 and quorum != 100:
+if seq_count == 2 and quorum != 100:
     print("The file only contains 2 sequences,",
           "any quorum different from 100 won't allow for counting common k-mers.",
           "Set quorum to 100 or omit its value.",
           file=sys.stderr)
     sys.exit(1)
 
-min_quorum = math.ceil((2 * 100) / len(sequences))
+min_quorum = math.ceil(100 / seq_count)
 
 if quorum < min_quorum:
     print("Quorum is too low and can be satisfied with a single sequence!",
@@ -110,12 +111,8 @@ if search_revcom:
     if verbose: print("reverse complements:", sequences_RC)
     
 kmers_in_seqs = dict()
-# sequences_uniques = dict()
 
 for name, seq in sequences.items():
-    kmers = set()
-#     uniques = set()
-    
     for k in range(1, len(seq) + 1):        
         for i in range(k):
             # apagar:
@@ -123,44 +120,67 @@ for name, seq in sequences.items():
             ## length of the sequence and i one smaller.
             kmer = seq[i:k]
             position = str(i + 1)
-#             kmers.add((position, kmer))
             
             if kmer not in kmers_in_seqs:
                 kmers_in_seqs[kmer] = dict()
             if name not in kmers_in_seqs[kmer]:
-                kmers_in_seqs[kmer][name] = set()
-            
-            kmers_in_seqs[kmer][name].add(position)
+                kmers_in_seqs[kmer][name] = position
+            else:
+                kmers_in_seqs[kmer][name] += f",{position}"
             
             if search_revcom:
                 kmer = sequences_RC[name][i:k]
-                position = f"{i + i}-RC"
+                position = f"{i + 1}-RC"
                 
                 if kmer not in kmers_in_seqs:
                     kmers_in_seqs[kmer] = dict()
                 if name not in kmers_in_seqs[kmer]:
-                    kmers_in_seqs[kmer][name] = set()
-                
-                kmers_in_seqs[kmer][name].add(position)
+                    kmers_in_seqs[kmer][name] = position
+                else:
+                    kmers_in_seqs[kmer][name] += f",{position}"
 
-#     sequences_kmers[name] = kmers
-#     sequences_uniques[name] = uniques
-
-# if verbose: print("k-mers:", kmers_in_seqs)
+if verbose > 1: print("k-mers:", kmers_in_seqs)
 
 common_kmers = set()
+min_seq_cnt = (quorum / 100) * seq_count
 
-for kmer in kmers_in_seqs:
-    seq_cnt = len(kmers_in_seqs[kmer])
-    min_seq_cnt = math.floor((quorum / 100) * len(sequences))
-    if seq_cnt >= min_seq_cnt:
+for kmer, seqs in kmers_in_seqs.items():
+    if len(seqs) >= min_seq_cnt:
         common_kmers.add(kmer)
-        
+
 longest_kmers = []
-for kmer in common_kmers:
-    if len(kmer) == len(max(common_kmers)):
-        longest_kmers.append((kmer, kmers_in_seqs[kmer]))
-        
+
+if common_kmers:
+    for kmer in common_kmers:
+        if len(kmer) == len(max(common_kmers, key=len)):
+            longest_kmers.append((kmer, kmers_in_seqs[kmer]))
+            
+else: # empty set is falsy
+    print("No k-mers met the quorum.",
+          file=sys.stderr)
+    sys.exit(1)
+
+
 longest_kmers.sort()
+
 if verbose: print("\ncommon k-mers:", common_kmers,
                   "\n\nlongest k-mers:", longest_kmers)
+
+headers = ['k-mer', 'Length', 'Sequences']
+
+for name in sequences:
+    headers.append(name)
+
+print('\t'.join(headers))
+
+for kmer, seq_pos in longest_kmers:
+    line_contents = [kmer,
+                     str(len(kmer)),
+                     str(len(seq_pos)) + '/' + str(seq_count)]
+    for name in sequences:
+        if name in seq_pos:
+            line_contents.append(seq_pos[name])
+        else:
+            line_contents.append('-')
+            
+    print("\t".join(line_contents))
