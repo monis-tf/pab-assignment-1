@@ -60,6 +60,7 @@ CCGATTACA	9	2/3	25	1	-
 
 ## Contributors
 [Guilherme Teixeira](https://github.com/GuilhermePintoTeixeira), [monis-tf](https://github.com/monis-tf)
+[Francisco Pina-Martins](https://github.com/StuntsPT)(supervising professor)
 
 ## License
 Longest _k-mer_
