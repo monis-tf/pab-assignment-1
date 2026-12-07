@@ -58,10 +58,10 @@ k-mer	Length	Sequences	seq_01	seq_02	seq_03
 CCGATTACA	9	2/3	25	1	-
 ```
 
-# Contributors
+## Contributors
 [Guilherme Teixeira](https://github.com/GuilhermePintoTeixeira), [monis-tf](https://github.com/monis-tf)
 
-# License
+## License
 Longest _k-mer_
 
 Copyright (C) 2026  Guilherme Teixeira and Timofei Filippov
