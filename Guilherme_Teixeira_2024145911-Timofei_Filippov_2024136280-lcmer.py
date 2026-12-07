@@ -1,8 +1,20 @@
+# LICENSE
+# 
+# Longest common k-mer parser for FASTA files - Reads a FASTA file and outputs a table with the longest k-mer(s) present in at least <quorum> percentage of sequences.
+# 
+# Copyright (C) 2026 Guilherme Teixeira and Timofei Filippov
+# 
+# This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+# 
+# This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+# 
+# You should have received a copy of the GNU General Public License along with this program. If not, see https://www.gnu.org/licenses/.
+
 import sys
 import math
 
 help_text = """To use, supply the path to the FASTA file,
-and optionally a quorum between 1 and 100, like:
+and optionally a whole quorum between 1 and 100, like:
 
 python3 Guilherme_Teixeira_2024145911-Timofei_Filippov_2024136280-lcmer.py example.fasta 
 or
@@ -19,7 +31,6 @@ https://github.com/monis-tf/pab-assingment-1"""
 
 verbose = 0 # for troubleshooting only
 quorum = 100
-target_file = ""
 search_revcom = False
 
 args_count = len(sys.argv)
@@ -70,6 +81,7 @@ with open(target_file, encoding="utf-8", mode="r") as fasta:
             sequences[seq_name] = ""
             
         else:
+            # concatenates to the string previously stored with that key
             sequences[seq_name] += line.removesuffix("\n").upper()
 
 if verbose: print("sequences:", sequences)
@@ -92,7 +104,7 @@ if seq_count == 2 and quorum != 100:
 min_quorum = math.ceil(100 / seq_count)
 
 if quorum < min_quorum:
-    print("Quorum is too low and can be satisfied with a single sequence!",
+    print("Quorum is too low and may be satisfied with a single sequence!",
           f"Increase to {min_quorum} or higher, or omit quorum value.",
           file=sys.stderr)
     sys.exit(1)
@@ -115,9 +127,6 @@ kmers_in_seqs = dict()
 for name, seq in sequences.items():
     for k in range(1, len(seq) + 1):        
         for i in range(k):
-            # apagar:
-            ## k starts at 1 and i at 0, finishes with k equal to the
-            ## length of the sequence and i one smaller.
             kmer = seq[i:k]
             position = str(i + 1)
             
