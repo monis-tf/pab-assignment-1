@@ -36,20 +36,24 @@ If the _k-mer_ is absent from a sequence, writes - instead. Tied _k-mers_ are so
 
 ## Examples:
 ### Input file (example.fasta):
-```>seq_01 Podarcis bocagei
+```
+>seq_01 Podarcis bocagei
 ATGGATTACAGGCCTTAGCA
 TTGACCGATTACAT
 >seq_02 Podarcis carbonelli
 ccgattacagtttgaccgta
 >seq_03
-TTGACCGAAGATTACATTTGACC```
+TTGACCGAAGATTACATTTGACC
+```
 
 ### Commands and output:
-```$ python3 Guilherme_Teixeira_2024145911-Timofei_Filippov_2024136280-lcmer.py example.fasta
+```
+$ python3 Guilherme_Teixeira_2024145911-Timofei_Filippov_2024136280-lcmer.py example.fasta
 k-mer	Length	Sequences	seq_01	seq_02	seq_03
 GATTACA	7	3/3	4,27	3	10
 TTGACCG	7	3/3	21	12	1
 
 $ python3 Guilherme_Teixeira_2024145911-Timofei_Filippov_2024136280-lcmer.py example.fasta 60
 k-mer	Length	Sequences	seq_01	seq_02	seq_03
-CCGATTACA	9	2/3	25	1	-```
+CCGATTACA	9	2/3	25	1	-
+```
