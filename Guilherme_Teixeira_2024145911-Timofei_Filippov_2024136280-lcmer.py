@@ -164,8 +164,9 @@ for kmer, seqs in kmers_in_seqs.items():
 longest_kmers = []
 
 if common_kmers:
+    longest = len(max(common_kmers, key=len))
     for kmer in common_kmers:
-        if len(kmer) == len(max(common_kmers, key=len)):
+        if len(kmer) == longest:
             longest_kmers.append((kmer, kmers_in_seqs[kmer]))
             
 else: # empty set is falsy
