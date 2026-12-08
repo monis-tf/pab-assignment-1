@@ -12,6 +12,7 @@
 
 import sys
 import math
+from copy import deepcopy
 
 help_text = """To use, supply the path to the FASTA file,
 and optionally a whole quorum between 1 and 100, like:
@@ -29,7 +30,7 @@ their positions will be marked with -RC.
 Read more about this program here:
 https://github.com/monis-tf/pab-assingment-1"""
 
-verbose = 1 # for troubleshooting only
+verbose = 2 # for troubleshooting only
 quorum = 100
 search_revcom = False
 
@@ -125,21 +126,31 @@ for name, seq in sequences.items():
                 kmers_in_seqs[kmer][name] += f",{position}"
 
 if search_revcom:
+    kmers_seqs_fwo = deepcopy(kmers_in_seqs)
     tr_complementary = str.maketrans(
     {"A":"T",
     "T":"A",
     "G":"C",
     "C":"G"})
 
-    for kmer, seqs in kmers_in_seqs.items():
+    for kmer, seqs in kmers_seqs_fwo.items():
         kmer_rc = kmer.translate(tr_complementary)[::-1]
-        if kmer_rc in kmers_in_seqs:
-            for name in seqs:
-                if '-RC' not in seqs[name]:
-                    if name in kmers_in_seqs[kmer_rc]:
-                        kmers_in_seqs[kmer_rc][name] += f",{seqs[name]}-RC"
-                    else:
-                        kmers_in_seqs[kmer_rc][name] = f"{seqs[name]}-RC"
+        if kmer_rc not in kmers_seqs_fwo:
+            kmers_in_seqs[kmer_rc] = dict()
+        for name in seqs:
+            for pos in seqs[name].split(','):
+                if name in kmers_in_seqs[kmer_rc]:
+                    kmers_in_seqs[kmer_rc][name] += f",{pos}-RC"
+                else:
+                    kmers_in_seqs[kmer_rc][name] = f"{pos}-RC"
+                    
+    non_canonical = []    
+    for kmer in kmers_in_seqs:
+        kmer_rc = kmer.translate(tr_complementary)[::-1]
+        if kmer_rc > kmer:
+            non_canonical.append(kmer_rc)
+    for kmer in non_canonical:
+        kmers_in_seqs.pop(kmer)
                 
 if verbose > 1: print("k-mers:", kmers_in_seqs)
 
@@ -169,7 +180,6 @@ if verbose: print("\ncommon k-mers:", common_kmers,
                   '\n')
 
 output = []
-
 headers = ['k-mer', 'Length', 'Sequences']
 
 for name in sequences:
