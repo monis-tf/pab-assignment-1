@@ -1,6 +1,6 @@
 # LICENSE
 # 
-# Longest common k-mer parser for FASTA files - Reads a FASTA file and outputs a table with the longest k-mer(s) present in at least <quorum> percentage of sequences.
+# Longest common k-mer parser for FASTA files - Reads a FASTA file and outputs a table with the longest k-mer(s) present in at least a given percentage of sequences.
 # 
 # Copyright (C) 2026 Guilherme Teixeira and Timofei Filippov
 # 
