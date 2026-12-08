@@ -49,13 +49,18 @@ TTGACCGAAGATTACATTTGACC
 ### Commands and output:
 ```
 $ python3 Guilherme_Teixeira_2024145911-Timofei_Filippov_2024136280-lcmer.py example.fasta
-k-mer	Length	Sequences	seq_01	seq_02	seq_03
-GATTACA	7	3/3	4,27	3	10
-TTGACCG	7	3/3	21	12	1
+k-mer  Length  Sequences  seq_01  seq_02  seq_03
+GATTACA  7  3/3  4,27  3  10
+TTGACCG  7  3/3  21  12  1
 
 $ python3 Guilherme_Teixeira_2024145911-Timofei_Filippov_2024136280-lcmer.py example.fasta 60
-k-mer	Length	Sequences	seq_01	seq_02	seq_03
-CCGATTACA	9	2/3	25	1	-
+k-mer  Length  Sequences  seq_01  seq_02  seq_03
+CCGATTACA  9  2/3  25  1  -
+
+$ python3 Guilherme_Teixeira_2024145911-Timofei_Filippov_2024136280-lcmer.py example.fasta 60 both
+k-mer  Length  Sequences  seq_01  seq_02  seq_03
+CCGATTACA  9  2/3  25  1  -
+TGTAATCGG  9  2/3  2-RC  12-RC  -
 ```
 
 ## Contributors/Collaborators
@@ -64,7 +69,7 @@ CCGATTACA	9	2/3	25	1	-
 [Francisco Pina-Martins](https://github.com/StuntsPT)(supervising professor)
 
 ## License
-Longest _k-mer_
+Longest common _k-mer_ parser for FASTA files - Reads a FASTA file and outputs a table with the longest _k-mer(s)_ present in at least a given percentage of sequences.
 
 Copyright (C) 2026  Guilherme Teixeira and Timofei Filippov
 
@@ -79,4 +84,4 @@ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
-along with this program.  If not, see <http://www.gnu.org/licenses/>.
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
