@@ -1,41 +1,41 @@
-#### TL;DR: Reads DNA sequences from a FASTA file, finds the longest _k-mer_(s) present in at least a <br>given percentage of them, and reports where each of these _k-mers_ occurs in every sequence.
+#### TL;DR: Reads DNA sequences from a FASTA file, finds the longest _k-mer(s)_ present in at least a given percentage of them, and reports where each of these _k-mers_ occurs in every sequence.
 
 # Assignment 1: Longest common _k-mer_
 
-Program written in python which purpose is compare a set of DNA sequences and find the longest stretch 
-of sequence they share.
+A Python program whose purpose is to compare a set of DNA sequences and find the longest stretch of 
+sequence they share.
 
 In other words, it will find the longest _k-mer_ ([What is a _k-mer_?](https://bioinfologics.github.io/post/2018/09/17/_k-mer_-counting-part-i-introduction/)) present in 
 every sequence, or, optionally, in at least a given percentage of the sequences (a _quorum_).
-Passing 'both' flag makes a _k-mer_ also count as present in a sequence if its reverse complement 
-occurs in that sequence.
+Passing the `both` flag makes a k-mer count as present in a sequence if either it or its reverse 
+complement occurs in that sequence.
 
 ## Usage:
 ### Input:
-A FASTA file (including multi-line files) containing two or more DNA sequences with only valid 
+A FASTA file containing two or more DNA sequences (including multiline sequences) with only valid 
 nucleotide bases ["A", "C", "G", "T"], in upper case, lower case, or a mix of both, provided as the 
 first command-line argument. The file's headers may be space or tab separated. Optionally, a quorum: 
 an integer between 1 and 100 (inclusive), provided as the second command-line argument. It represents 
 the minimum percentage of sequences in which a _k-mer_ must be present. If it is not provided, the 
-quorum is 100 (i.e. the _k-mer_ must be present in all sequences). A special flag "both" can be used 
+quorum is `100` (i.e. the _k-mer_ must be present in all sequences). A special flag "both" can be used 
 as a third (or second, if no quorum is specified) command line argument. If this argument is passed, 
 a _k-mer_ also counts as present in a sequence if its reverse complement occurs in that sequence. 
-Positions of reverse complementary sequences are marked with -RC and only the canonical 
-(lexicographically smaller of the two e.g. earliest in alphabetical order) form is displayed. Position 
-such as 3-RC means that the reverse complementary sequence of that _k-mer_ is present (starting) at 
-base 3 of that sequence. --help argument is also supported. If supplied, all other arguments will be 
-ignored.
+Positions of reverse complements are marked with -RC and only the canonical (lexicographically smaller 
+of the two e.g. earliest in alphabetical order) form is displayed. Position such as 3-RC means that the 
+reverse complementary sequence of that _k-mer_ is present (starting) at base 3 of that sequence. 
+`--help` argument is also supported. If supplied, all other arguments will be ignored.
 
 ### Output:
-#### A table, tab separated, written to STDOUT:
-The first row is the header line, as shown in the example below, with the following columns (in this 
-order): k-mer, Length, Sequences; The name of each sequence, in the same order as in the input file. 
+#### A tab-separated table, written to standard output (STDOUT):
+The first row is the header line, with the following columns: `k-mer`, `Length`, `Sequences`; 
+`The name of each sequence` (in the same order as in the input file). The sequence name is the first word 
+after '>' in each FASTA header line, so these must be unique.
 Each following row represents one longest _k-mer_: 
 - The _k-mer_ 
 - Its length 
 - Number of sequences in which it is present / total number of sequences (e.g. 2/3) 
 - For each sequence, the starting position(s) of the _k-mer_ (or the reverse complementary) in that
-sequence, separated by commas. If the _k-mer_ is absent from a sequence, writes - instead. Tied
+sequence, separated by commas. If the _k-mer_ is absent from a sequence, `-` is written instead. Tied
 _k-mers_ are sorted alphabetically.
 
 
@@ -69,7 +69,9 @@ GATTACA  7  3/3  4,27  3  10
 ```
 
 ## Contributors/Collaborators
-[Guilherme Teixeira](https://github.com/GuilhermePintoTeixeira), [Timofei Filippov](https://github.com/monis-tf) <br>[Francisco Pina-Martins](https://github.com/StuntsPT)(supervising professor)
+[Guilherme Teixeira](https://github.com/GuilhermePintoTeixeira), [Timofei Filippov](https://github.com/monis-tf) 
+
+[Francisco Pina-Martins](https://github.com/StuntsPT)(supervising professor)
 
 ## License
 Longest common _k-mer_ parser for FASTA files - Reads a FASTA file and outputs a table with the longest _k-mer(s)_ present in at least a given percentage of sequences.
