@@ -24,8 +24,8 @@ python3 Guilherme_Teixeira_2024145911-Timofei_Filippov_2024136280-lcmer.py  exam
 By default, a quorum of 100 is assumed (k-mers present in all sequences).
 
 A special flag "both" can be used as a third command line argument.
-In that case, reverse complementary k-mers will also be counted,
-their positions will be marked with -RC.
+If passed, reverse complementary sequences of k-mers will also be
+counted and their positions will be marked with -RC.
 
 Read more about this program here:
 https://github.com/monis-tf/pab-assingment-1"""
