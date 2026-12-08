@@ -30,7 +30,7 @@ their positions will be marked with -RC.
 Read more about this program here:
 https://github.com/monis-tf/pab-assingment-1"""
 
-verbose = 2 # for troubleshooting only
+verbose = 0 # for troubleshooting only
 quorum = 100
 search_revcom = False
 
