@@ -1,6 +1,6 @@
 # LICENSE
 # 
-# Longest common k-mer parser for FASTA files - Reads a FASTA file and outputs a table with the longest k-mer(s) present in at least <quorum> percentage of sequences.
+# Longest common k-mer parser for FASTA files - Reads a FASTA file and outputs a table with the longest k-mer(s) present in at least a given percentage of sequences.
 # 
 # Copyright (C) 2026 Guilherme Teixeira and Timofei Filippov
 # 
@@ -12,6 +12,7 @@
 
 import sys
 import math
+from copy import deepcopy
 
 help_text = """To use, supply the path to the FASTA file,
 and optionally a whole quorum between 1 and 100, like:
@@ -70,7 +71,7 @@ else:
 
 if verbose: print(f" File is: {target_file};\n",
                   f"Quorum is: {quorum};\n",
-                  f"Will search reverse complement? {search_revcom}.")
+                  f"Will search reverse complement? {search_revcom}.\n")
 
 with open(target_file, encoding="utf-8", mode="r") as fasta:
     sequences = dict()
@@ -108,19 +109,6 @@ if quorum < min_quorum:
           f"Increase to {min_quorum} or higher, or omit quorum value.",
           file=sys.stderr)
     sys.exit(1)
-
-
-if search_revcom:
-    tr_complementary = str.maketrans(
-        {"A":"T",
-         "T":"A",
-         "G":"C",
-         "C":"G"})
-    sequences_RC = dict()
-    for name, seq in sequences.items():
-        sequences_RC[name] = seq.translate(
-            tr_complementary)[::-1]
-    if verbose: print("reverse complements:", sequences_RC)
     
 kmers_in_seqs = dict()
 
@@ -136,18 +124,34 @@ for name, seq in sequences.items():
                 kmers_in_seqs[kmer][name] = position
             else:
                 kmers_in_seqs[kmer][name] += f",{position}"
-            
-            if search_revcom:
-                kmer = sequences_RC[name][i:k]
-                position = f"{i + 1}-RC"
-                
-                if kmer not in kmers_in_seqs:
-                    kmers_in_seqs[kmer] = dict()
-                if name not in kmers_in_seqs[kmer]:
-                    kmers_in_seqs[kmer][name] = position
-                else:
-                    kmers_in_seqs[kmer][name] += f",{position}"
 
+if search_revcom:
+    kmers_seqs_fwo = deepcopy(kmers_in_seqs)
+    tr_complementary = str.maketrans(
+    {"A":"T",
+    "T":"A",
+    "G":"C",
+    "C":"G"})
+
+    for kmer, seqs in kmers_seqs_fwo.items():
+        kmer_rc = kmer.translate(tr_complementary)[::-1]
+        if kmer_rc not in kmers_seqs_fwo:
+            kmers_in_seqs[kmer_rc] = dict()
+        for name in seqs:
+            for pos in seqs[name].split(','):
+                if name in kmers_in_seqs[kmer_rc]:
+                    kmers_in_seqs[kmer_rc][name] += f",{pos}-RC"
+                else:
+                    kmers_in_seqs[kmer_rc][name] = f"{pos}-RC"
+                    
+    non_canonical = []    
+    for kmer in kmers_in_seqs:
+        kmer_rc = kmer.translate(tr_complementary)[::-1]
+        if kmer_rc > kmer:
+            non_canonical.append(kmer_rc)
+    for kmer in non_canonical:
+        kmers_in_seqs.pop(kmer)
+                
 if verbose > 1: print("k-mers:", kmers_in_seqs)
 
 common_kmers = set()
@@ -169,18 +173,19 @@ else: # empty set is falsy
           file=sys.stderr)
     sys.exit(1)
 
-
 longest_kmers.sort()
 
 if verbose: print("\ncommon k-mers:", common_kmers,
-                  "\n\nlongest k-mers:", longest_kmers)
+                  "\n\nlongest k-mers:", longest_kmers,
+                  '\n')
 
+output = []
 headers = ['k-mer', 'Length', 'Sequences']
 
 for name in sequences:
     headers.append(name)
 
-print('\t'.join(headers))
+output.append('\t'.join(headers))
 
 for kmer, seq_pos in longest_kmers:
     line_contents = [kmer,
@@ -192,4 +197,6 @@ for kmer, seq_pos in longest_kmers:
         else:
             line_contents.append('-')
             
-    print("\t".join(line_contents))
+    output.append("\t".join(line_contents))
+    
+print("\n".join(output))
