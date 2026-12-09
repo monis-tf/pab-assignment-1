@@ -109,15 +109,27 @@ if quorum < min_quorum:
           f"Increase to {min_quorum} or higher, or omit quorum value.",
           file=sys.stderr)
     sys.exit(1)
-    
-kmers_in_seqs = dict()
 
-for name, seq in sequences.items():
-    for k in range(1, len(seq) + 1):        
-        for i in range(k):
-            kmer = seq[i:k]
+min_seq_cnt = math.ceil(quorum * seq_count / 100)
+lengths = []
+
+for seq in sequences.values():
+    lengths.append(len(seq))
+lengths.sort(reverse=True)
+print(lengths)
+max_k = max(lengths[min_seq_cnt - 1:])
+min_k = 1
+
+for k in range(max_k, min_k - 1, -1):
+    if verbose > 1: print(f"Testing k = {k}")
+    kmers_in_seqs = dict()
+    for name, seq in sequences.items():
+        if verbose > 1: print("------", name, '------\n')
+        for i in range(len(seq) - k + 1):
+            kmer = seq[i:k + i]
             position = str(i + 1)
-            
+            if verbose > 1: print(
+                f"{seq}\n{(int(position) - 1) * ' '}{kmer} {position} \n")
             if kmer not in kmers_in_seqs:
                 kmers_in_seqs[kmer] = dict()
             if name not in kmers_in_seqs[kmer]:
@@ -125,37 +137,44 @@ for name, seq in sequences.items():
             else:
                 kmers_in_seqs[kmer][name] += f",{position}"
 
-if search_revcom:
-    kmers_seqs_fwo = deepcopy(kmers_in_seqs)
-    tr_complementary = str.maketrans(
-    {"A":"T",
-    "T":"A",
-    "G":"C",
-    "C":"G"})
+    if search_revcom:
+        kmers_seqs_fwo = deepcopy(kmers_in_seqs)
+        tr_complementary = str.maketrans(
+        {"A":"T",
+        "T":"A",
+        "G":"C",
+        "C":"G"})
 
-    for kmer, seqs in kmers_seqs_fwo.items():
-        kmer_rc = kmer.translate(tr_complementary)[::-1]
-        if kmer_rc not in kmers_seqs_fwo:
-            kmers_in_seqs[kmer_rc] = dict()
-        for name in seqs:
-            for pos in seqs[name].split(','):
-                if name in kmers_in_seqs[kmer_rc]:
-                    kmers_in_seqs[kmer_rc][name] += f",{pos}-RC"
-                else:
-                    kmers_in_seqs[kmer_rc][name] = f"{pos}-RC"
-                    
-    non_canonical = []    
+        for kmer, seqs in kmers_seqs_fwo.items():
+            kmer_rc = kmer.translate(tr_complementary)[::-1]
+            if kmer_rc not in kmers_seqs_fwo:
+                kmers_in_seqs[kmer_rc] = dict()
+            for name in seqs:
+                for pos in seqs[name].split(','):
+                    if name in kmers_in_seqs[kmer_rc]:
+                        kmers_in_seqs[kmer_rc][name] += f",{pos}-RC"
+                    else:
+                        kmers_in_seqs[kmer_rc][name] = f"{pos}-RC"
+        kmers_seqs_fwo = None
+    
+    brk = False
+    for seqs in kmers_in_seqs.values():
+        if len(seqs) >= min_seq_cnt:
+            brk = True
+    if brk: break
+
+if search_revcom:
+    non_canonical = set()
     for kmer in kmers_in_seqs:
         kmer_rc = kmer.translate(tr_complementary)[::-1]
         if kmer_rc > kmer:
-            non_canonical.append(kmer_rc)
+            non_canonical.add(kmer_rc)
     for kmer in non_canonical:
         kmers_in_seqs.pop(kmer)
                 
 if verbose > 1: print("k-mers:", kmers_in_seqs)
 
 common_kmers = set()
-min_seq_cnt = (quorum / 100) * seq_count
 
 for kmer, seqs in kmers_in_seqs.items():
     if len(seqs) >= min_seq_cnt:
