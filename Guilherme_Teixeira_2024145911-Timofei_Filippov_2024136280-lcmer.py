@@ -82,6 +82,7 @@ with open(target_file, encoding="utf-8", mode="r") as fasta:
             sequences[seq_name] = ""
             
         else:
+            if not line.strip(): continue
             # concatenates to the string previously stored with that key
             sequences[seq_name] += line.removesuffix("\n").upper()
 
